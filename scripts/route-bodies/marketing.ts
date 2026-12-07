@@ -9,7 +9,7 @@ export const bodies: RouteBody[] = [
         heading: "",
         paragraphs: [
           "Thank you for your interest in the Safety 4.0 Accelerator, a 6-week long IOSH-approved and CPD accredited programme preparing EHS senior professionals to lead in the digital age.",
-          "Our next cohort runs from 2nd September – 14th October, 2026.",
+          "Next cohort start date: coming soon.",
           "*Safety 4.0 Accelerator offers a limited number of need-based partial scholarships for individuals with underrepresented backgrounds and limited financial means. Kindly select the 'I am interested in the Safety 4.0 Accelerator scholarship' option below.",
           "Once your application is submitted, our team will review your candidacy and invite you for a call. If you are accepted to join the programme, payment information will be shared with you to secure your place prior to its commencement.",
           "Note: Space is limited and we encourage aspiring participants to enrol early. Admission is based on the application form below and an interview.",
@@ -355,7 +355,7 @@ export const bodies: RouteBody[] = [
       {
         heading: "When is the next cohort?",
         paragraphs: [
-          "The next cohort runs 2nd September – 14th October, 2026. Cohorts run monthly — if September fills, you'll be offered a place on the next available one.",
+          "The next cohort's start date is coming soon. Apply now and we'll confirm the dates with you as soon as they're set.",
         ],
       },
       { heading: "In-Company Training" },

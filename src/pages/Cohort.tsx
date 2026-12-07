@@ -82,25 +82,6 @@ const Cohort = () => {
   });
 
 
-  // Countdown to September 2, 2026
-  const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-
-  useEffect(() => {
-    const target = new Date("2026-09-02T00:00:00Z").getTime();
-    const tick = () => {
-      const now = Date.now();
-      const diff = Math.max(0, target - now);
-      setCountdown({
-        days: Math.floor(diff / 86400000),
-        hours: Math.floor(diff % 86400000 / 3600000),
-        minutes: Math.floor(diff % 3600000 / 60000),
-        seconds: Math.floor(diff % 60000 / 1000)
-      });
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
 
   useEffect(() => {
     trackPageView(window.location.pathname);
@@ -254,24 +235,14 @@ const Cohort = () => {
         {/* NAV */}
         <AudienceNav />
 
-        {/* COUNTDOWN BAR */}
+        {/* NEXT COHORT BAR */}
         <section className="bg-primary pt-24 md:pt-28 pb-2.5">
           <div className="container mx-auto max-w-6xl px-4 flex flex-wrap items-center justify-center gap-3 md:gap-5">
             <span className="text-white/80 text-[10px] uppercase tracking-[0.2em] font-semibold font-syne">
-              Next Cohort Starts In
+              Next Cohort
             </span>
-            <div className="flex gap-2">
-              {[
-              { val: countdown.days, label: "DAYS" },
-              { val: countdown.hours, label: "HRS" },
-              { val: countdown.minutes, label: "MIN" },
-              { val: countdown.seconds, label: "SEC" }].
-              map((item) =>
-              <div key={item.label} className="bg-white/10 border border-white/20 rounded-md px-2.5 py-1 min-w-[44px] text-center">
-                  <div className="font-syne text-sm md:text-base font-black text-white leading-none">{item.val}</div>
-                  <div className="text-[7px] tracking-[1.5px] text-white/70 font-syne mt-0.5">{item.label}</div>
-                </div>
-              )}
+            <div className="bg-white/10 border border-white/20 rounded-md px-3 py-1 text-center">
+              <div className="font-syne text-sm md:text-base font-black text-white leading-none">Coming soon</div>
             </div>
           </div>
         </section>
@@ -279,10 +250,10 @@ const Cohort = () => {
         {/* CourseHero has its own pt-28 md:pt-32 baked in to clear the fixed
             nav when it's the first section on a page; here it's second, so
             most of that padding is redundant — cancel most of it but leave
-            some so the hero doesn't sit flush against the countdown bar. */}
+            some so the hero doesn't sit flush against the next-cohort bar. */}
         <div className="-mt-20 md:-mt-24">
         <CourseHero
-          eyebrow="LIVE COHORT · SEPTEMBER 2026"
+          eyebrow="LIVE COHORT · COMING SOON"
           title={<>Safety 4.0 Accelerator <span className="text-primary">Cohort</span></>}
           subtitle="A senior executive leadership programme delivered LIVE. 6 weeks of live sessions and self-paced modules, with a cohort of EHS leaders navigating the AI transition together."
           features={[
