@@ -29,8 +29,8 @@ const BrochureInteractive = () => {
 
     trackPageView(window.location.pathname);
     setPageSEO({
-      title: "SafetyTech Academy Brochure",
-      description: "Premium brochure featuring industry-leading courses in AI and Safety 4.0.",
+      title: "Course Brochure — AI & Safety 4.0 Training for EHS Teams",
+      description: "Our courses in AI and Safety 4.0 for EHS professionals: IOSH-approved eLearning, AI Fundamentals, the Safety 4.0 Accelerator and Copilot team training.",
       canonical: "https://www.safetytech.academy/brochure",
     });
 

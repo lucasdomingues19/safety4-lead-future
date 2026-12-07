@@ -42,7 +42,7 @@ const Events = () => {
     fetchEvents();
     trackPageView(window.location.pathname);
     setPageSEO({
-      title: "Upcoming Events — SafetyTech Academy",
+      title: "Live AI & Safety 4.0 Events for EHS Professionals",
       description: "Live online sessions and masterclasses on AI, Safety 4.0 and modern EHS leadership, led by Lucas Domingues.",
       canonical: "https://www.safetytech.academy/events",
     });

@@ -153,7 +153,20 @@ export const routeBodies: Record<string, RouteBody> = {
       },
       {
         heading: "The five domains",
-        bullets: ["Visibility", "Literacy", "Governance", "Assurance", "Records"],
+        bullets: [
+          "Visibility — do you know which AI tools are in use across your function, including AI embedded in software you already licence, and was their use approved?",
+          "Literacy — have the people using AI had formal training on using it safely, and can you evidence it against the EU AI Act Article 4 AI-literacy obligation?",
+          "Governance — is there a written AI use policy with a named owner, and are tools assessed for data handling and supplier terms before adoption?",
+          "Assurance — when AI drafts something feeding a safety decision, such as a risk assessment, incident report or method statement, who reviews it and is the review recorded?",
+          "Records — if an insurer, regulator, board or client asked for evidence that AI-assisted safety decisions were competently supervised, what could you send?",
+        ],
+      },
+      {
+        heading: "Your result",
+        paragraphs: [
+          "Each domain is scored out of 4, giving a total out of 20 and one of four positions: Exposed, Developing, Structured or Assured. You also get the three domains to fix first and what to do about each — for example an AI tool register, certificated AI-literacy training with a completion register, a two-page AI use policy with a named owner, a recorded review step for AI output, and a standing evidence pack.",
+          "The review is free and takes about three minutes.",
+        ],
       },
     ],
   },

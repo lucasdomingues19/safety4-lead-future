@@ -4,15 +4,159 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { guides } from "../src/data/guides";
-import { routeBodies, renderBodyHtml, type RouteBody } from "./route-bodies";
+import { routeBodies, renderBodyHtml, type RouteBody, type RouteBodySection } from "./route-bodies";
 import { courseLd, courseListLd, faqLd, aboutPageLd, founderLd, breadcrumbLd, courses } from "../src/data/siteFacts";
 import { allFaqs } from "../src/data/faqs";
+import { INCIDENT_EVENT } from "../src/data/events";
+import { blogPostTitle, clampDescription } from "../src/utils/seoText";
 
 /** Time-bound answers (e.g. next cohort dates) go stale; keep them out of structured data. */
 const evergreenFaqs = allFaqs.filter((f) => !/next cohort/i.test(f.question));
 
 const BASE = "https://www.safetytech.academy";
 const DEFAULT_OG = `${BASE}/opengraph-image.png?v=3`;
+
+/** /contact: the organisation's contact details as structured data. */
+function contactPageLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    url: `${BASE}/contact`,
+    name: "Contact SafetyTech Academy",
+    about: { "@id": `${BASE}/#organization` },
+    mainEntity: {
+      "@id": `${BASE}/#organization`,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "hello@safetytech.academy",
+        telephone: "+44 20 3355 2560",
+        areaServed: "Worldwide",
+        availableLanguage: "en",
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "17:00",
+        },
+      },
+    },
+  };
+}
+
+/** The upcoming live session (src/data/events.ts) as an Event, so it can show in event results. */
+function incidentEventLd(): Record<string, unknown> {
+  const e = INCIDENT_EVENT;
+  const url = `${BASE}${e.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: e.title,
+    description: e.summary,
+    url,
+    image: DEFAULT_OG,
+    startDate: e.startsAt,
+    endDate: e.endsAt,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    location: { "@type": "VirtualLocation", url },
+    inLanguage: "en-GB",
+    organizer: { "@id": `${BASE}/#organization` },
+    performer: founderLd(),
+    offers: {
+      "@type": "Offer",
+      price: Number(e.price.replace(/[^\d.]/g, "")),
+      priceCurrency: "GBP",
+      availability: "https://schema.org/InStock",
+      url,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        price: Number(e.price.replace(/[^\d.]/g, "")),
+        priceCurrency: "GBP",
+        valueAddedTaxIncluded: false,
+      },
+    },
+  };
+}
+
+/**
+ * Breadcrumb names, and the parent page each one sits under. Every
+ * prerendered page gets a BreadcrumbList from this (blog posts and guides
+ * build their own).
+ */
+const CRUMBS: Record<string, { name: string; parent?: string }> = {
+  "/courses": { name: "Courses" },
+  "/elearning": { name: "IOSH-approved Safety 4.0 eLearning", parent: "/courses" },
+  "/ai-fundamentals": { name: "AI Fundamentals in EHS", parent: "/courses" },
+  "/copilot-for-ehs": { name: "Copilot for EHS Professionals", parent: "/courses" },
+  "/accelerator": { name: "Safety 4.0 Accelerator", parent: "/courses" },
+  "/enrol": { name: "Enrol", parent: "/accelerator" },
+  "/about-us": { name: "About us" },
+  "/case-studies": { name: "Case studies" },
+  "/faq": { name: "FAQ" },
+  "/governance-readiness": { name: "AI governance readiness review" },
+  "/scorecard": { name: "Safety 4.0 Scorecard" },
+  "/blog": { name: "Blog" },
+  "/guides": { name: "Guides" },
+  "/contact": { name: "Contact" },
+  "/ebook": { name: "Free eBook" },
+  "/privacy-policy": { name: "Privacy policy" },
+  "/terms-conditions": { name: "Terms and conditions" },
+  "/cookies-policy": { name: "Cookies policy" },
+  "/anti-piracy-policy": { name: "Anti-piracy policy" },
+  "/for-professionals": { name: "For EHS professionals" },
+  "/verify": { name: "Verify a certificate" },
+  "/events": { name: "Events" },
+  "/brochure": { name: "Brochure" },
+};
+
+function crumbTrail(route: RouteSeo): { name: string; path: string }[] {
+  const trail: { name: string; path: string }[] = [];
+  let path: string | undefined = route.path;
+  while (path) {
+    const c = CRUMBS[path];
+    const name = c?.name ?? (path.startsWith("/events/") ? route.body?.h1 : undefined);
+    if (!name) break;
+    trail.unshift({ name, path });
+    path = c?.parent ?? (path.startsWith("/events/") ? "/events" : undefined);
+  }
+  return trail;
+}
+
+/** Pages that end with links to the guides and courses (not the legal pages). */
+const LINKED_PAGES = new Set([
+  "/courses", "/elearning", "/ai-fundamentals", "/copilot-for-ehs", "/accelerator", "/enrol",
+  "/about-us", "/case-studies", "/faq", "/governance-readiness", "/scorecard", "/contact",
+  "/ebook", "/for-professionals", "/events", "/brochure", "/events/incident-investigations-copilot",
+  "/events/copilot-hse", "/events/copilot-hse-30-september", "/blog",
+]);
+
+/**
+ * Site-wide additions for every prerendered page: a BreadcrumbList, and links
+ * to the guides and courses at the end of the page text, so crawlers and AI
+ * assistants that don't run JS can reach the whole site from any page.
+ */
+function withSiteWideExtras(route: RouteSeo): RouteSeo {
+  if (route.canonical) return route; // alias pages canonicalise to another route
+  const jsonLd = [...(route.jsonLd ?? [])];
+  if (!jsonLd.some((b) => b["@type"] === "BreadcrumbList")) {
+    const trail = crumbTrail(route);
+    if (trail.length) jsonLd.push(breadcrumbLd(trail));
+  }
+  let body = route.body;
+  if (body && LINKED_PAGES.has(route.path)) {
+    const isCourse = courses.some((c) => c.path === route.path);
+    const after: RouteBodySection[] = [...(body.after ?? []), { heading: "Free guides", links: guideLinks() }];
+    if (route.path !== "/courses") {
+      after.push({
+        heading: isCourse ? "Other courses" : "Courses",
+        links: courseLinks.filter((l) => l.href !== route.path),
+      });
+    }
+    body = { ...body, after };
+  }
+  return { ...route, jsonLd, body };
+}
 
 export interface RouteSeo {
   /** Route path, e.g. "/elearning" (no trailing slash except "/") */
@@ -90,7 +234,7 @@ const staticRoutes: RouteSeo[] = [
   {
     path: "/about-us",
     jsonLd: [aboutPageLd()],
-    title: "About Us — SafetyTech Academy",
+    title: "About SafetyTech Academy — Founded by Lucas Domingues, CMIOSH",
     description:
       "SafetyTech Academy's mission is to lead safety forward. Meet the team behind the world's first IOSH-approved, CPD-accredited Safety 4.0 certification.",
   },
@@ -103,7 +247,7 @@ const staticRoutes: RouteSeo[] = [
   {
     path: "/faq",
     jsonLd: [faqLd(evergreenFaqs)],
-    title: "FAQ — SafetyTech Academy",
+    title: "FAQ — IOSH Safety 4.0 Courses, Pricing & Certification",
     description:
       "Answers on our eLearning, Accelerator cohort, In-Company training, IOSH certification and pricing.",
   },
@@ -138,6 +282,7 @@ const staticRoutes: RouteSeo[] = [
   },
   {
     path: "/contact",
+    jsonLd: [contactPageLd()],
     title:
       "Contact SafetyTech Academy | Get in Touch for IOSH Training Enquiries",
     description:
@@ -187,13 +332,14 @@ const staticRoutes: RouteSeo[] = [
   },
   {
     path: "/events/incident-investigations-copilot",
+    jsonLd: [incidentEventLd()],
     title: "Incident Investigations with Copilot: live session | SafetyTech Academy",
     description:
       "Live session with Lucas Domingues on using Microsoft 365 Copilot for incident investigations. Wednesday 9 December 2026, 3:00 PM UK time, online. £59.",
   },
   {
     path: "/events",
-    title: "Upcoming Events — SafetyTech Academy",
+    title: "Live AI & Safety 4.0 Events for EHS Professionals",
     description:
       "Live online sessions and masterclasses on AI, Safety 4.0 and modern EHS leadership, led by Lucas Domingues.",
   },
@@ -205,7 +351,7 @@ const staticRoutes: RouteSeo[] = [
   },
   {
     path: "/brochure",
-    title: "SafetyTech Academy Brochure",
+    title: "Course Brochure — AI & Safety 4.0 Training for EHS Teams",
     description: "Our courses in AI and Safety 4.0 for EHS professionals: IOSH-approved eLearning, AI Fundamentals, the Safety 4.0 Accelerator and Copilot team training.",
   },
   {
@@ -283,8 +429,8 @@ async function getBlogRoutes(supabaseUrl: string, supabaseKey: string): Promise<
   const posts = ((data ?? []) as BlogPostSeoRow[]).filter((p) => !POSTS_REDIRECTED_TO_GUIDES[p.slug]);
   const postRoutes = posts.map((post): RouteSeo => ({
     path: `/blog/${post.slug}`,
-    title: `${post.title} | SafetyTech Academy Blog`,
-    description: post.meta_description,
+    title: blogPostTitle(post.title),
+    description: clampDescription(post.meta_description),
     ogImage: post.featured_image.startsWith("http") ? post.featured_image : `${BASE}${post.featured_image}`,
     ogType: "article",
     jsonLd: [
@@ -336,7 +482,22 @@ async function getBlogRoutes(supabaseUrl: string, supabaseKey: string): Promise<
     ],
   };
   const blogIndexSeo = staticRoutes.find((r) => r.path === "/blog")!;
-  return [{ ...blogIndexSeo, body: indexBody }, ...postRoutes];
+  const blogLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${BASE}/blog#blog`,
+    name: "Safety 4.0 Insights — SafetyTech Academy Blog",
+    url: `${BASE}/blog`,
+    inLanguage: "en-GB",
+    publisher: { "@id": `${BASE}/#organization` },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: `${BASE}/blog/${p.slug}`,
+      ...(p.publish_date ? { datePublished: p.publish_date } : {}),
+    })),
+  };
+  return [{ ...blogIndexSeo, jsonLd: [blogLd], body: indexBody }, ...postRoutes];
 }
 
 const guideRoutes: RouteSeo[] = [
@@ -439,7 +600,7 @@ export async function getPrerenderRoutes(supabaseUrl: string, supabaseKey: strin
       .map((r) => ({ ...r, body: r.body ?? routeBodies[r.path] })),
     ...blogRoutes,
     ...guideRoutes,
-  ];
+  ].map(withSiteWideExtras);
   // Fail the build rather than ship a route that falls back to the homepage
   // body — that duplicate text is what kept pages out of Google's index.
   const missing = routes.filter((r) => !r.body?.h1).map((r) => r.path);
