@@ -18,7 +18,7 @@ const FAQ = () => {
   useEffect(() => {
     trackPageView(window.location.pathname);
     setPageSEO({
-      title: "FAQ — SafetyTech Academy",
+      title: "FAQ — IOSH Safety 4.0 Courses, Pricing & Certification",
       description: "Answers on our eLearning, Accelerator cohort, In-Company training, IOSH certification and pricing.",
       canonical: "https://www.safetytech.academy/faq",
     });

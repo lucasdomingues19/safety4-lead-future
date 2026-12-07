@@ -9,6 +9,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { toast } from "sonner";
 import { setPageSEO } from "@/utils/seo";
+import { blogPostTitle, clampDescription } from "@/utils/seoText";
 import founderPhoto from "@/assets/founder-cutout.png";
 
 const BASE = "https://www.safetytech.academy";
@@ -43,8 +44,8 @@ const BlogPost = () => {
     if (post) {
       trackPageView(window.location.pathname);
       setPageSEO({
-        title: `${post.title} | SafetyTech Academy Blog`,
-        description: post.metaDescription,
+        title: blogPostTitle(post.title),
+        description: clampDescription(post.metaDescription),
         canonical: `https://www.safetytech.academy/blog/${post.slug}`,
         ogImage: absoluteImageUrl(post.featuredImage),
         ogType: "article",

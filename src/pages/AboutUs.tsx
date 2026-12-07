@@ -22,7 +22,7 @@ const AboutUs = () => {
   useEffect(() => {
     trackPageView(window.location.pathname);
     setPageSEO({
-      title: "About Us — SafetyTech Academy",
+      title: "About SafetyTech Academy — Founded by Lucas Domingues, CMIOSH",
       description: "SafetyTech Academy's mission is to lead safety forward. Meet the team behind the world's first IOSH-approved, CPD-accredited Safety 4.0 certification.",
       canonical: "https://www.safetytech.academy/about-us",
     });
