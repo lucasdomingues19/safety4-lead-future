@@ -5,7 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { guides } from "../src/data/guides";
 import { routeBodies, renderBodyHtml, type RouteBody } from "./route-bodies";
-import { courseLd, courseListLd, faqLd, aboutPageLd } from "../src/data/siteFacts";
+import { courseLd, courseListLd, faqLd, aboutPageLd, founderLd, breadcrumbLd, courses } from "../src/data/siteFacts";
 import { allFaqs } from "../src/data/faqs";
 
 /** Time-bound answers (e.g. next cohort dates) go stale; keep them out of structured data. */
@@ -70,9 +70,9 @@ const staticRoutes: RouteSeo[] = [
     path: "/accelerator",
     jsonLd: [courseLd("accelerator")],
     title:
-      "Accelerator • Cohort — 6-Week IOSH Approved Live Programme | September 2026",
+      "Safety 4.0 Accelerator — 6-Week IOSH-Approved Live Cohort Programme",
     description:
-      "Join the Accelerator • Cohort: 6 weeks of live sessions with Lucas Domingues, peer learning, IOSH certification. Only 15 seats per cohort. Apply for September 2026.",
+      "Join the Safety 4.0 Accelerator: 6 weeks of live sessions with Lucas Domingues, peer learning and an IOSH-approved certificate. Only 15 seats per cohort.",
   },
   {
     path: "/enrol",
@@ -216,6 +216,25 @@ const staticRoutes: RouteSeo[] = [
   },
 ];
 
+/**
+ * Blog posts that duplicate a guide on the same topic. vercel.json 301s each
+ * one to its guide, so they are left out of the prerendered pages, the /blog
+ * index and llms.txt: two pages chasing one query split the ranking, and
+ * Google indexed neither.
+ */
+const POSTS_REDIRECTED_TO_GUIDES: Record<string, string> = {
+  "what-is-safety-4-0": "/guides/what-is-safety-4-0",
+};
+
+/** Course links every article ends with, so readers and crawlers reach the courses. */
+const courseLinks = courses.map((c) => ({ href: c.path, label: c.name, text: c.format }));
+
+/** "Further reading" for an article: every guide except the page itself. */
+const guideLinks = (exceptPath?: string) =>
+  guides
+    .filter((g) => `/guides/${g.slug}` !== exceptPath)
+    .map((g) => ({ href: `/guides/${g.slug}`, label: g.title }));
+
 interface BlogPostSeoRow {
   slug: string;
   title: string;
@@ -261,7 +280,7 @@ async function getBlogRoutes(supabaseUrl: string, supabaseKey: string): Promise<
   if (error) {
     throw new Error(`seo-prerender: failed to fetch blog posts for prerendering — ${error.message}`);
   }
-  const posts = (data ?? []) as BlogPostSeoRow[];
+  const posts = ((data ?? []) as BlogPostSeoRow[]).filter((p) => !POSTS_REDIRECTED_TO_GUIDES[p.slug]);
   const postRoutes = posts.map((post): RouteSeo => ({
     path: `/blog/${post.slug}`,
     title: `${post.title} | SafetyTech Academy Blog`,
@@ -279,14 +298,25 @@ async function getBlogRoutes(supabaseUrl: string, supabaseKey: string): Promise<
         mainEntityOfPage: `${BASE}/blog/${post.slug}`,
         inLanguage: "en-GB",
         ...(post.publish_date ? { datePublished: post.publish_date } : {}),
-        author: { "@type": "Organization", name: "SafetyTech Academy", url: BASE },
+        author: founderLd(),
         publisher: { "@id": `${BASE}/#organization` },
       },
+      breadcrumbLd([
+        { name: "Blog", path: "/blog" },
+        { name: post.title, path: `/blog/${post.slug}` },
+      ]),
     ],
     body: {
       h1: post.title,
-      sections: post.excerpt ? [{ heading: "", paragraphs: [post.excerpt] }] : [],
+      sections: [
+        ...(post.excerpt ? [{ heading: "", paragraphs: [post.excerpt] }] : []),
+        { heading: "", paragraphs: ["By Lucas Domingues, MSc, CMIOSH, founder of SafetyTech Academy"] },
+      ],
       html: renderPostMarkdown(post.content),
+      after: [
+        { heading: "Further reading", links: guideLinks() },
+        { heading: "Courses", links: courseLinks },
+      ],
     },
   }));
   // The /blog index lists the live posts, so it needs them too.
@@ -358,12 +388,8 @@ const guideRoutes: RouteSeo[] = [
           datePublished: guide.updated,
           dateModified: guide.updated,
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
-          author: { "@type": "Organization", name: "SafetyTech Academy", url: BASE },
-          publisher: {
-            "@type": "EducationalOrganization",
-            name: "SafetyTech Academy",
-            url: BASE,
-          },
+          author: founderLd(),
+          publisher: { "@id": `${BASE}/#organization` },
         },
         {
           "@context": "https://schema.org",
@@ -396,6 +422,8 @@ const guideRoutes: RouteSeo[] = [
           })),
           { heading: "Frequently asked questions" },
           ...guide.faqs.map((f) => ({ heading: f.question, level: 3 as const, paragraphs: [f.answer] })),
+          { heading: "Related guides", links: guideLinks(`/guides/${guide.slug}`) },
+          { heading: "Courses", links: courseLinks },
         ],
       },
     };

@@ -34,6 +34,8 @@ export interface RouteBody {
   sections: RouteBodySection[];
   /** Pre-rendered, trusted HTML appended after the sections (blog posts). */
   html?: string;
+  /** Sections rendered after `html`, e.g. related reading under a blog post. */
+  after?: RouteBodySection[];
 }
 
 /** A RouteBody keyed by its route path (used by the per-area content files). */
@@ -50,6 +52,9 @@ const SITE_LINKS: RouteBodyLink[] = [
   { href: "/ai-fundamentals", label: "AI Fundamentals in EHS" },
   { href: "/copilot-for-ehs", label: "Copilot for EHS Professionals" },
   { href: "/accelerator", label: "Safety 4.0 Accelerator Cohort" },
+  { href: "/for-professionals", label: "For EHS professionals" },
+  { href: "/case-studies", label: "Case studies" },
+  { href: "/events", label: "Events" },
   { href: "/guides", label: "Guides" },
   { href: "/blog", label: "Blog" },
   { href: "/governance-readiness", label: "AI governance readiness review" },
@@ -86,6 +91,7 @@ export function renderBodyHtml(body: RouteBody): string {
     `<h1>${esc(body.h1)}</h1>`,
     ...body.sections.map(renderSection),
     body.html ?? "",
+    ...(body.after ?? []).map(renderSection),
   ]
     .filter(Boolean)
     .join("\n");

@@ -167,7 +167,7 @@ const Enroll = () => {
                 Thank you for your interest in the Safety 4.0 Accelerator, a 6-week long IOSH-approved and CPD accredited programme preparing EHS senior professionals to lead in the digital age.
               </p>
               <p>
-                Our next cohort runs from <span className="text-slate-900 font-semibold">2nd September – 14th October, 2026</span>.
+                Next cohort start date: <span className="text-slate-900 font-semibold">Coming soon</span>.
               </p>
               <p>Kindly fill in the application form below.</p>
               <p className="text-sm text-slate-400 italic">
@@ -351,8 +351,7 @@ const Enroll = () => {
                       <SelectValue placeholder="Choose one" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="september-2026">September 2026</SelectItem>
-                      <SelectItem value="october-2026">October 2026 (waitlisted)</SelectItem>
+                      <SelectItem value="next-cohort">Next cohort (coming soon)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

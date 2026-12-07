@@ -117,12 +117,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.safetytech.academy/blog/what-is-safety-4-0</loc>
-    <lastmod>2025-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.safetytech.academy/blog/introducing-worlds-first-safety-4-academy</loc>
     <lastmod>2025-12-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -157,11 +151,6 @@
     <loc>https://www.safetytech.academy/anti-piracy-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://www.safetytech.academy/verify</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.safetytech.academy/guides</loc>

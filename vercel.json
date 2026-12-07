@@ -23,6 +23,11 @@
       "permanent": true
     },
     {
+      "source": "/blog/what-is-safety-4-0",
+      "destination": "/guides/what-is-safety-4-0",
+      "permanent": true
+    },
+    {
       "source": "/pricing",
       "destination": "/courses",
       "permanent": true
