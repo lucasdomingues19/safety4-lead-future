@@ -105,8 +105,8 @@ const Cohort = () => {
   useEffect(() => {
     trackPageView(window.location.pathname);
     setPageSEO({
-      title: "Accelerator • Cohort — 6-Week IOSH Approved Live Programme | September 2026",
-      description: "Join the Accelerator • Cohort: 6 weeks of live sessions with Lucas Domingues, peer learning, IOSH certification. Only 15 seats per cohort. Apply for September 2026.",
+      title: "Safety 4.0 Accelerator — 6-Week IOSH-Approved Live Cohort Programme",
+      description: "Join the Safety 4.0 Accelerator: 6 weeks of live sessions with Lucas Domingues, peer learning and an IOSH-approved certificate. Only 15 seats per cohort.",
       canonical: "https://www.safetytech.academy/accelerator"
     });
 

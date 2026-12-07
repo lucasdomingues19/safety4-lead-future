@@ -286,20 +286,48 @@ export function faqLd(items: { question: string; answer: string }[]): Ld {
   };
 }
 
-export function aboutPageLd(): Ld {
+const FOUNDER_ID = `${SITE}/about-us#lucas-domingues`;
+
+/**
+ * The founder as a schema.org Person. Used as the author of guides and blog
+ * posts: a named, credentialed author is a stronger expertise signal for
+ * Google and AI assistants than "written by the organisation".
+ */
+export function founderLd(): Ld {
   const f = organization.founder;
+  return {
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: f.name,
+    jobTitle: f.jobTitle,
+    honorificSuffix: f.honorificSuffix,
+    url: `${SITE}/about-us`,
+    image: `${SITE}/lucas-domingues.jpeg`,
+    worksFor: { "@id": ORG_ID },
+    knowsAbout: organization.knowsAbout,
+  };
+}
+
+export function aboutPageLd(): Ld {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     url: `${SITE}/about-us`,
     about: { "@id": ORG_ID },
-    mainEntity: {
-      "@type": "Person",
-      name: f.name,
-      jobTitle: f.jobTitle,
-      honorificSuffix: f.honorificSuffix,
-      worksFor: { "@id": ORG_ID },
-      knowsAbout: organization.knowsAbout,
-    },
+    mainEntity: founderLd(),
+  };
+}
+
+/** Home › section › page trail for a page's BreadcrumbList. */
+export function breadcrumbLd(trail: { name: string; path: string }[]): Ld {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: t.path === "/" ? SITE : `${SITE}${t.path}`,
+    })),
   };
 }
