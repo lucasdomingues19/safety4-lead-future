@@ -4,8 +4,37 @@ import path from "path";
 import fs from "fs";
 // import { componentTagger } from "lovable-tagger"; // Lovable dev tool, not needed for production build
 import { getPrerenderRoutes, applyRouteSeo } from "./scripts/prerender-routes";
-import { buildLlmsTxt, buildLlmsFull } from "./scripts/ai-search";
-import { organizationLd, websiteLd, courseListLd } from "./src/data/siteFacts";
+import { buildLlmsTxt, buildLlmsFull, homeBody, buildAboutTxt, buildAiSummaryJson } from "./scripts/ai-search";
+import { renderBodyHtml } from "./scripts/route-bodies";
+import { organizationLd, websiteLd, courseListLd, SITE } from "./src/data/siteFacts";
+
+/**
+ * IndexNow key. Bing, Yandex, Seznam and Naver share submissions through
+ * IndexNow; Bing's index feeds ChatGPT search and Microsoft Copilot. The key
+ * file public/<key>.txt proves we own the site.
+ */
+const INDEXNOW_KEY = "c833aae62f36d58aa2b2b4f2723c700c";
+
+/** Tells IndexNow every page changed. Production builds only; never fails the build. */
+async function pingIndexNow(paths: string[]) {
+  if (process.env.VERCEL_ENV !== "production") return;
+  try {
+    const res = await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: new URL(SITE).host,
+        key: INDEXNOW_KEY,
+        keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
+        urlList: paths.map((p) => (p === "/" ? `${SITE}/` : `${SITE}${p}`)),
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    console.log(`seo-prerender: IndexNow ping for ${paths.length} URLs returned ${res.status}`);
+  } catch (err) {
+    console.warn(`seo-prerender: IndexNow ping failed (ignored): ${err}`);
+  }
+}
 
 /** JSON-LD <script> tags for the static HTML, tagged so the client fallback can tell they're there. */
 const ldTags = (tag: string, blocks: object[]) =>
@@ -58,7 +87,20 @@ function seoPrerenderPlugin(supabaseUrl: string, supabaseKey: string): Plugin {
       // AI-assistant index and full-text reference, generated from the same data.
       fs.writeFileSync(path.join(dist, "llms.txt"), buildLlmsTxt(routes));
       fs.writeFileSync(path.join(dist, "llms-full.txt"), buildLlmsFull(routes));
-      console.log("seo-prerender: wrote llms.txt and llms-full.txt");
+      fs.writeFileSync(path.join(dist, "about.txt"), buildAboutTxt());
+      fs.writeFileSync(path.join(dist, "ai-content-summary.json"), buildAiSummaryJson(routes));
+      console.log("seo-prerender: wrote llms.txt, llms-full.txt, about.txt and ai-content-summary.json");
+
+      // The homepage's own crawler text, generated from the same facts. Written last so
+      // neither the app shell nor the other routes inherit it.
+      const home = fs.readFileSync(templatePath, "utf-8");
+      if (!home.includes('<div id="root"></div>')) throw new Error("seo-prerender: #root not found in index.html");
+      fs.writeFileSync(
+        templatePath,
+        home.replace('<div id="root"></div>', `<noscript>\n${renderBodyHtml(homeBody())}\n    </noscript>\n    <div id="root"></div>`),
+      );
+
+      await pingIndexNow(["/", ...routes.filter((r) => !r.canonical).map((r) => r.path)]);
     },
   };
 }

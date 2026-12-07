@@ -35,6 +35,7 @@ export const organization = {
     name: "Lucas Domingues",
     jobTitle: "Founder, SafetyTech Academy",
     honorificSuffix: "MSc, CMIOSH",
+    sameAs: ["https://www.linkedin.com/in/lucas-domingues-msc-cmiosh-49b2b820"],
   },
   sameAs: ["https://www.linkedin.com/company/safety-40-academy"],
   accreditations: [
@@ -72,6 +73,8 @@ export interface CourseFact {
   priceGBP?: number;
   vatExtra?: boolean;
   priceNote: string;
+  /** schema.org availability; defaults to InStock. PreOrder while a cohort has no start date yet. */
+  availability?: "InStock" | "PreOrder";
   credential: string;
   recognizedBy: string[];
   teaches: string[];
@@ -116,7 +119,8 @@ export const courses: CourseFact[] = [
     level: "Senior / leadership",
     priceGBP: 1997,
     vatExtra: true,
-    priceNote: "£1,997 + VAT per person (reduced from £2,497); employer PO/invoice billing available",
+    priceNote: "£1,997 + VAT per person (reduced from £2,497); employer PO/invoice billing available; next cohort start date coming soon",
+    availability: "PreOrder",
     credential: "IOSH-approved, CPD-accredited Safety 4.0 certificate (10 CPD hours)",
     recognizedBy: ["Institution of Occupational Safety and Health (IOSH)", "CPD Certification Service"],
     teaches: [
@@ -246,7 +250,7 @@ function courseNode(c: CourseFact): Ld {
       category: "Paid",
       price: c.priceGBP,
       priceCurrency: "GBP",
-      availability: "https://schema.org/InStock",
+      availability: `https://schema.org/${c.availability ?? "InStock"}`,
       url: `${SITE}${c.path}`,
       priceSpecification: {
         "@type": "PriceSpecification",
@@ -302,6 +306,7 @@ export function founderLd(): Ld {
     jobTitle: f.jobTitle,
     honorificSuffix: f.honorificSuffix,
     url: `${SITE}/about-us`,
+    sameAs: f.sameAs,
     image: `${SITE}/lucas-domingues.jpeg`,
     worksFor: { "@id": ORG_ID },
     knowsAbout: organization.knowsAbout,

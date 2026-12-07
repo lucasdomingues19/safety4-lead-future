@@ -262,7 +262,7 @@ const staticRoutes: RouteSeo[] = [
     title:
       "Free Safety 4.0 Scorecard & Digital Maturity | Assess Your Readiness",
     description:
-      "Take the free Safety 4.0 Scorecard & Digital Maturity Pulse. Assess your personal readiness and your organisation's digital maturity across key categories. Get a personalised PDF report.",
+      "Free Safety 4.0 Scorecard: assess your personal readiness and your organisation's digital maturity, and get a personalised PDF report.",
   },
   {
     path: "/assess-readiness",
@@ -286,13 +286,13 @@ const staticRoutes: RouteSeo[] = [
     title:
       "Contact SafetyTech Academy | Get in Touch for IOSH Training Enquiries",
     description:
-      "Contact the SafetyTech Academy team for enrolment enquiries, corporate training, partnerships, or general questions about our IOSH-approved Safety 4.0 certification.",
+      "Contact SafetyTech Academy about enrolment, team training, partnerships or our IOSH-approved Safety 4.0 courses. Email, phone or message form.",
   },
   {
     path: "/ebook",
     title: "Free Safety 4.0 eBook | Digital Safety Leadership Guide Download",
     description:
-      "Download the free Safety 4.0 eBook — your guide to leading safety in the digital age. Learn about AI, IoT, and SafetyTech for modern workplace safety management.",
+      "Download the free Safety 4.0 eBook: a guide to leading safety in the digital age, covering AI, IoT and SafetyTech for modern workplace safety.",
   },
   {
     path: "/privacy-policy",
@@ -304,7 +304,7 @@ const staticRoutes: RouteSeo[] = [
     path: "/terms-conditions",
     title: "Terms & Conditions | SafetyTech Academy",
     description:
-      "Read the Terms and Conditions for SafetyTech Academy's IOSH-approved digital safety leadership training. Covers enrolment, payment, intellectual property, and refund policies.",
+      "Terms and Conditions for SafetyTech Academy's IOSH-approved training: enrolment, payment, intellectual property and refunds.",
   },
   {
     path: "/cookies-policy",
@@ -322,7 +322,7 @@ const staticRoutes: RouteSeo[] = [
     path: "/for-professionals",
     title: "Professional Development Courses for EHS Leaders | SafetyTech Academy",
     description:
-      "IOSH-approved professional development courses for EHS professionals. Master AI, Safety 4.0, and digital transformation. Advance your career with expert-led training.",
+      "IOSH-approved courses for EHS professionals: master AI, Safety 4.0 and digital transformation, and advance your career with expert-led training.",
   },
   {
     path: "/verify",

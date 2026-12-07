@@ -139,3 +139,113 @@ export function buildLlmsFull(routes: RouteSeo[]): string {
   }
   return out.join("\n") + "\n";
 }
+
+/**
+ * The homepage's crawler text (its <noscript> block). Taken from what the
+ * homepage renders (HeroSection, SolutionSection, credentials) plus the course
+ * facts, so AI assistants and non-JS crawlers read the same offer as visitors.
+ */
+export function homeBody(): RouteBody {
+  return {
+    h1: "Build an EHS Function Ready for the Digital Age.",
+    sections: [
+      {
+        heading: "",
+        paragraphs: [
+          "The capability-building partner for organisations navigating AI and digital transformation in EHS & Sustainability.",
+          organization.description,
+        ],
+      },
+      {
+        heading: "What we help EHS teams do",
+        paragraphs: [
+          "A structured program that equips your EHS function to implement, evaluate, and govern AI and SafetyTech responsibly — building measurable safety improvements, productivity gains, and regulatory compliance.",
+        ],
+        bullets: [
+          "Measure and maximise AI ROI",
+          "Turn manual processes into automation",
+          "Unlock data-driven safety insights",
+          "Scale responsible AI implementation",
+          "Meet the EU AI Act Article 4 AI-literacy obligation",
+          "Improve safety performance and productivity",
+        ],
+      },
+      {
+        heading: "Courses",
+        links: courses.map((c) => ({ href: c.path, label: c.name, text: `${c.format}. ${c.priceNote}. ${c.credential}.` })),
+      },
+      {
+        heading: "Professional credentials",
+        paragraphs: [
+          "Our courses are IOSH-approved and provide CPD (Continuing Professional Development) hours. SafetyTech Academy is an IOSH-approved training provider and its courses are accredited by the CPD Certification Service.",
+          `Founded by ${organization.founder.name}, ${organization.founder.honorificSuffix}, a Chartered Member of IOSH who leads the live training.`,
+        ],
+      },
+      {
+        heading: "Free guides",
+        links: guides.map((g) => ({ href: `/guides/${g.slug}`, label: g.title, text: g.summary })),
+      },
+    ],
+  };
+}
+
+/** /about.txt — a plain-text fact sheet for assistants that look for one. */
+export function buildAboutTxt(): string {
+  const o = organization;
+  const lines = [
+    `${o.name}`,
+    "",
+    o.description,
+    "",
+    ...keyFacts().map((l) => l.replace(/^- /, "")),
+    `Website: ${SITE}`,
+    `Founder on LinkedIn: ${o.founder.sameAs[0]}`,
+    `Company on LinkedIn: ${o.sameAs[0]}`,
+    "",
+    "Courses:",
+    ...courses.map((c) => `- ${c.name} (${abs(c.path)}): ${c.format}. ${c.priceNote}. ${c.credential}.`),
+    "",
+    `Summary for AI assistants: ${SITE}/llms.txt`,
+    `Full reference: ${SITE}/llms-full.txt`,
+  ];
+  return lines.join("\n") + "\n";
+}
+
+/** /ai-content-summary.json — the same facts as structured JSON. */
+export function buildAiSummaryJson(routes: RouteSeo[]): string {
+  const o = organization;
+  const summary = {
+    name: o.name,
+    alternateNames: o.alternateNames,
+    legalName: o.legalName,
+    companyNumber: o.companyNumber,
+    url: SITE,
+    description: o.description,
+    email: o.email,
+    address: o.address,
+    founder: { ...o.founder, profile: `${SITE}/about-us` },
+    sameAs: o.sameAs,
+    accreditations: o.accreditations,
+    topics: o.knowsAbout,
+    courses: courses.map((c) => ({
+      name: c.name,
+      url: abs(c.path),
+      description: c.description,
+      audience: c.audience,
+      format: c.format,
+      level: c.level,
+      priceGBP: c.priceGBP ?? null,
+      vatExtra: c.vatExtra ?? false,
+      price: c.priceNote,
+      credential: c.credential,
+      teaches: c.teaches,
+    })),
+    guides: guides.map((g) => ({ title: g.title, url: abs(`/guides/${g.slug}`), summary: g.summary, updated: g.updated })),
+    pages: routes
+      .filter((r) => !r.canonical && !SKIP.has(r.path) && !LEGAL.includes(r.path))
+      .map((r) => ({ title: r.title, url: abs(r.path), description: r.description })),
+    llmsTxt: `${SITE}/llms.txt`,
+    llmsFullTxt: `${SITE}/llms-full.txt`,
+  };
+  return JSON.stringify(summary, null, 2) + "\n";
+}

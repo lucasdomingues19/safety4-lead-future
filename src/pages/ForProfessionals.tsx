@@ -15,7 +15,7 @@ export default function ForProfessionals() {
     trackPageView(window.location.pathname);
     setPageSEO({
       title: "Professional Development Courses for EHS Leaders | SafetyTech Academy",
-      description: "IOSH-approved professional development courses for EHS professionals. Master AI, Safety 4.0, and digital transformation. Advance your career with expert-led training.",
+      description: "IOSH-approved courses for EHS professionals: master AI, Safety 4.0 and digital transformation, and advance your career with expert-led training.",
       canonical: "https://www.safetytech.academy/for-professionals",
       ogImage: "https://www.safetytech.academy/opengraph-image.png?v=3",
     });

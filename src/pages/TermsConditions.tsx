@@ -9,7 +9,7 @@ export default function TermsConditions() {
   useEffect(() => {
     setPageSEO({
       title: "Terms & Conditions | SafetyTech Academy",
-      description: "Read the Terms and Conditions for SafetyTech Academy's IOSH-approved digital safety leadership training. Covers enrolment, payment, intellectual property, and refund policies.",
+      description: "Terms and Conditions for SafetyTech Academy's IOSH-approved training: enrolment, payment, intellectual property and refunds.",
       canonical: "https://www.safetytech.academy/terms-conditions",
     });
   }, []);
