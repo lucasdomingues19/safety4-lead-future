@@ -21,7 +21,8 @@ interface CTA {
 }
 
 interface CourseHeroProps {
-  eyebrow: string;
+  /** Small label above the title; omit it to show none. */
+  eyebrow?: string;
   title: ReactNode;
   subtitle: string;
   features: CourseFeature[];
@@ -60,9 +61,11 @@ export const CourseHero = ({
         <div className="grid lg:grid-cols-[1fr_380px] gap-12 lg:gap-16 max-w-6xl mx-auto items-start">
           {/* Left — title, subtitle, features, instructor */}
           <div>
-            <span className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-4 block">
-              {eyebrow}
-            </span>
+            {eyebrow && (
+              <span className="text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-4 block">
+                {eyebrow}
+              </span>
+            )}
             <h1 className="mb-5 leading-[1.05]">{title}</h1>
             <p className="text-lg text-[#69697b] leading-relaxed mb-10 max-w-xl">
               {subtitle}

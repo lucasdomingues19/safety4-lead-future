@@ -253,7 +253,6 @@ const Cohort = () => {
             some so the hero doesn't sit flush against the next-cohort bar. */}
         <div className="-mt-20 md:-mt-24">
         <CourseHero
-          eyebrow="LIVE COHORT · COMING SOON"
           title={<>Safety 4.0 Accelerator <span className="text-primary">Cohort</span></>}
           subtitle="A senior executive leadership programme delivered LIVE. 6 weeks of live sessions and self-paced modules, with a cohort of EHS leaders navigating the AI transition together."
           features={[
