@@ -1,72 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/brochure",
-      "has": [
-        {
-          "type": "host",
-          "value": "learning.safetytech.academy"
-        }
-      ],
-      "destination": "https://www.safetytech.academy/brochure",
-      "permanent": true
-    },
-    {
-      "source": "/offers/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "learning.safetytech.academy"
-        }
-      ],
-      "destination": "https://www.safetytech.academy/enrol",
-      "permanent": true
-    },
-    {
-      "source": "/forms/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "learning.safetytech.academy"
-        }
-      ],
-      "destination": "https://www.safetytech.academy/copilot-for-ehs#waitlist",
-      "permanent": true
-    },
-    {
-      "source": "/newsletters/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "learning.safetytech.academy"
-        }
-      ],
-      "destination": "https://www.safetytech.academy/",
-      "permanent": true
-    },
-    {
-      "source": "/products/communities/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "learning.safetytech.academy"
-        }
-      ],
-      "destination": "https://www.safetytech.academy/learn?view=community",
-      "permanent": true
-    },
-    {
-      "source": "/:path(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "learning.safetytech.academy"
-        }
-      ],
-      "destination": "https://www.safetytech.academy/learn",
-      "permanent": true
-    },
-    {
       "source": "/:path(.*)",
       "has": [
         {
@@ -143,10 +77,6 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "index, follow"
-        },
-        {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
         },
@@ -177,11 +107,29 @@
       ]
     },
     {
-      "source": "/(learn|admin|student|proposal_|auth|linkedin-callback|support)(.*)",
+      "source": "/(learn|admin|auth|dashboard|student|support|linkedin-callback)(/.*)?",
       "headers": [
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/verify/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/proposal(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

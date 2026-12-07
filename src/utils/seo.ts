@@ -33,7 +33,7 @@ export const setPageSEO = ({
 
   // Standard meta
   setMeta("name", "description", description);
-  setMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+  // robots is left as served: prerendered pages say index, the app shell says noindex.
 
   // Open Graph
   setMeta("property", "og:title", title);
