@@ -36,7 +36,13 @@ function seoPrerenderPlugin(supabaseUrl: string, supabaseKey: string): Plugin {
       const shell = template
         .replace(/\s*<!--[^>]*canonical[^>]*-->/i, "")
         .replace(/\s*<link rel="canonical"[^>]*>/g, "")
-        .replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
+        .replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "")
+        // Only the prerendered pages may be indexed. The shell answers every other URL (app screens,
+        // certificates, proposals, mistyped and long-gone addresses), so it tells search engines not to index it.
+        .replace(/<meta name="robots" content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow" />');
+      if (!/<meta name="robots" content="noindex, follow"/.test(shell)) {
+        throw new Error("seo-prerender: app-shell.html must carry noindex, but its robots meta tag was not found");
+      }
       fs.writeFileSync(path.join(dist, "app-shell.html"), shell);
 
       const routes = await getPrerenderRoutes(supabaseUrl, supabaseKey);
