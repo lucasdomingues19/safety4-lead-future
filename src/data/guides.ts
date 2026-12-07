@@ -59,7 +59,7 @@ export const guides: Guide[] = [
     title: "AI in Health and Safety: A Practical Guide for EHS Professionals",
     metaTitle: "AI in Health and Safety: Practical Guide for EHS Teams",
     metaDescription:
-      "How artificial intelligence is used in occupational health and safety — real applications, limitations, governance and how to start. Written for EHS professionals.",
+      "How AI is used in occupational health and safety: real applications, limitations, governance and how to start. Written for EHS professionals.",
     summary:
       "AI in health and safety means using machine learning, computer vision and language models to detect hazards, analyse incident data, automate safety admin and predict risk — supporting, not replacing, professional judgement.",
     readingTime: 11,
@@ -520,7 +520,7 @@ export const guides: Guide[] = [
     title: "What Is Safety 4.0? Definition, Technologies and What It Means for Practitioners",
     metaTitle: "What Is Safety 4.0? Definition and Practical Meaning",
     metaDescription:
-      "Safety 4.0 is the application of Industry 4.0 technologies — AI, IoT, analytics and connected systems — to occupational safety. Here is what it means in practice.",
+      "Safety 4.0 applies Industry 4.0 technologies (AI, IoT, analytics and connected systems) to occupational safety. Here is what it means in practice.",
     summary:
       "Safety 4.0 is the application of Industry 4.0 technologies — artificial intelligence, connected sensors, data analytics and automation — to occupational health and safety, shifting practice from reactive investigation towards predictive, data-informed prevention.",
     readingTime: 8,

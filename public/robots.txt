@@ -36,6 +36,9 @@ User-agent: cohere-ai
 User-agent: AI2Bot
 User-agent: Diffbot
 User-agent: CCBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: Google-CloudVertexBot
 # Social link previews
 User-agent: Twitterbot
 User-agent: facebookexternalhit
