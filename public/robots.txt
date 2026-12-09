@@ -2,9 +2,14 @@
 # AI assistants (GEO/AEO), social previews and SEO tools.
 #
 # All crawlers share ONE group on purpose. A crawler obeys only the most
-# specific group that names it, so a separate "User-agent: Googlebot /
-# Allow: /" group would make Googlebot ignore the Disallow lines below.
+# specific group that names it, so a separate group for one bot would make it
+# ignore any rules added to this group later.
 # To welcome a new bot, add its User-agent line here; don't give it its own group.
+#
+# Nothing is disallowed on purpose. Private and app-shell pages (/admin, /auth,
+# /learn, /linkedin-callback, /proposal*, ...) send noindex instead, and Google
+# can only see a noindex on a page it is allowed to crawl:
+# https://developers.google.com/search/docs/crawling-indexing/block-indexing
 
 # Search engines
 User-agent: Googlebot
@@ -55,10 +60,5 @@ User-agent: Screaming Frog SEO Spider
 # Everyone else
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /auth
-Disallow: /learn/auth
-Disallow: /linkedin-callback
-Disallow: /proposal_
 
 Sitemap: https://www.safetytech.academy/sitemap.xml
