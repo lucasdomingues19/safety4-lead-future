@@ -133,19 +133,19 @@ export const OurTeamTrainingSection = () => {
         </div>
       </section>
 
-      {/* Blue CTA Box for Professionals */}
+      {/* Lime CTA Box for Professionals (brand lime; dark text for contrast) */}
       <section className="py-14 md:py-20 relative overflow-hidden bg-white">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="bg-primary rounded-xl md:rounded-2xl p-8 md:p-12 text-center">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">
+          <div className="bg-lime-400 rounded-xl md:rounded-2xl p-8 md:p-12 text-center">
+            <h3 className="text-2xl md:text-3xl font-bold text-[#0b0b2c] mb-3">
               Discover Our Learning Paths for Professionals
             </h3>
-            <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+            <p className="text-[#0b0b2c]/80 text-lg mb-8 max-w-2xl mx-auto">
               Explore additional training options designed to advance your career in safety and sustainability
             </p>
             <a
               href="/for-professionals"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-white hover:bg-white/90 text-primary font-semibold rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-[#0b0b2c] hover:bg-[#0b0b2c]/90 text-white font-semibold rounded-lg transition-colors"
             >
               Explore Learning Paths
             </a>
